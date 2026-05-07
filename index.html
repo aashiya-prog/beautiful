@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petal & Pages</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#fff1f6,#ffd6e8,#f8b8d0);
+color:#4b2e3b;
+overflow-x:hidden;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+background:rgba(255,255,255,0.55);
+backdrop-filter:blur(12px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#9b3f68;
+}
+
+nav a{
+color:#7b2f50;
+text-decoration:none;
+margin-left:18px;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#d85f93;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+background:
+linear-gradient(rgba(255,210,230,0.45),rgba(255,230,240,0.70)),
+url("https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:82px;
+margin-bottom:20px;
+color:#8c2f5a;
+text-shadow:0 0 18px white;
+animation:fadeUp 1.2s ease;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.7;
+max-width:800px;
+margin:auto;
+color:#5a2d40;
+animation:fadeUp 1.6s ease;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 35px;
+border-radius:40px;
+background:#9b3f68;
+color:white;
+font-weight:bold;
+text-decoration:none;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#d85f93;
+transform:translateY(-5px);
+}
+
+section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+font-size:45px;
+margin-bottom:20px;
+color:#9b3f68;
+}
+
+.subtitle{
+text-align:center;
+max-width:780px;
+margin:0 auto 50px;
+font-size:18px;
+line-height:1.7;
+color:#6a354a;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.68);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 25px rgba(120,40,80,0.15);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:white;
+}
+
+.card h3{
+font-size:25px;
+margin-bottom:15px;
+color:#9b3f68;
+}
+
+.card p{
+line-height:1.7;
+color:#5a2d40;
+}
+
+.about-box{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:45px;
+align-items:center;
+}
+
+.about-box img{
+width:100%;
+height:430px;
+object-fit:cover;
+border-radius:30px;
+box-shadow:0 12px 30px rgba(120,40,80,0.2);
+}
+
+.about-text h2{
+font-size:38px;
+color:#9b3f68;
+margin-bottom:20px;
+}
+
+.about-text p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:15px;
+color:#5a2d40;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:25px;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(120,40,80,0.18);
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:25px;
+}
+
+.menu-item{
+background:rgba(255,255,255,0.72);
+padding:25px;
+border-radius:22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 8px 20px rgba(120,40,80,0.15);
+transition:0.3s;
+}
+
+.menu-item:hover{
+transform:translateY(-7px);
+background:white;
+}
+
+.menu-item h3{
+color:#9b3f68;
+margin-bottom:8px;
+}
+
+.menu-item p{
+color:#6a354a;
+}
+
+.price{
+font-weight:bold;
+font-size:20px;
+color:#d85f93;
+}
+
+.journal-box{
+max-width:780px;
+margin:auto;
+background:rgba(255,255,255,0.70);
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(120,40,80,0.18);
+}
+
+textarea,input,select{
+width:100%;
+padding:18px;
+border:none;
+outline:none;
+border-radius:18px;
+font-size:16px;
+margin-bottom:15px;
+background:#fff7fb;
+color:#4b2e3b;
+}
+
+textarea{
+height:180px;
+resize:none;
+}
+
+button{
+margin-top:10px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#9b3f68;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#d85f93;
+transform:translateY(-3px);
+}
+
+.reading-timer{
+text-align:center;
+max-width:600px;
+margin:auto;
+background:rgba(255,255,255,0.70);
+padding:50px;
+border-radius:30px;
+box-shadow:0 10px 25px rgba(120,40,80,0.18);
+}
+
+#time{
+font-size:70px;
+margin:25px 0;
+color:#9b3f68;
+}
+
+.newsletter{
+background:
+linear-gradient(rgba(155,63,104,0.65),rgba(155,63,104,0.65)),
+url("https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+}
+
+.newsletter .title,
+.newsletter .subtitle{
+color:white;
+}
+
+.newsletter-box{
+max-width:650px;
+margin:auto;
+background:rgba(255,255,255,0.85);
+padding:35px;
+border-radius:25px;
+}
+
+footer{
+text-align:center;
+padding:35px;
+background:#7b2f50;
+color:white;
+}
+
+.petal{
+position:fixed;
+top:-40px;
+font-size:24px;
+animation:fall 9s linear infinite;
+z-index:-1;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-40px) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:850px){
+.hero h1{
+font-size:48px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav a{
+margin:7px;
+}
+
+.about-box{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">🌸 Petal & Pages</div>
+
+<div>
+<a href="#about">About</a>
+<a href="#books">Books</a>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+<a href="#journal">Journal</a>
+<a href="#timer">Timer</a>
+<a href="#visit">Visit</a>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Petal & Pages</h1>
+
+<p>
+A soft pink reading café for book lovers, dreamers, journal writers,
+and anyone who believes stories feel better with flowers, coffee,
+and peaceful little corners.
+</p>
+
+<a href="#about" class="btn">Open the Book</a>
+</div>
+</section>
+
+<section id="about">
+
+<div class="about-box">
+
+<img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80">
+
+<div class="about-text">
+<h2>A Cozy Reading Café</h2>
+
+<p>
+Petal & Pages is a dreamy café website made for readers who love soft colors,
+quiet spaces, pretty flowers, warm drinks, and emotional stories.
+</p>
+
+<p>
+Here, visitors can explore book moods, café treats, reading quotes,
+journal their thoughts, use a reading timer, and enjoy a peaceful pink aesthetic.
+</p>
+
+<p>
+It is designed like a calm digital escape where every page feels soft,
+sweet, and beautiful.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="books">
+
+<h2 class="title">Favorite Book Corners</h2>
+
+<p class="subtitle">
+Choose your favorite reading mood for today.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌙 Midnight Romance</h3>
+<p>Soft emotional stories for late-night readers and quiet hearts.</p>
+</div>
+
+<div class="card">
+<h3>🏰 Fantasy Garden</h3>
+<p>Magical kingdoms, secret forests, brave heroes, and enchanted flowers.</p>
+</div>
+
+<div class="card">
+<h3>☕ Café Fiction</h3>
+<p>Warm stories about friendship, healing, coffee shops, and new beginnings.</p>
+</div>
+
+<div class="card">
+<h3>✨ Poetry Shelf</h3>
+<p>Beautiful words, soft feelings, and pages that feel like flowers.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+
+<h2 class="title">Why Readers Love This Café</h2>
+
+<p class="subtitle">
+Petal & Pages is more than a café. It is a quiet place for imagination,
+comfort, and beautiful small moments.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>📚 Cozy Reading</h3>
+<p>Find a quiet corner, open your favorite book, and escape into another world.</p>
+</div>
+
+<div class="card">
+<h3>🌸 Floral Aesthetic</h3>
+<p>Soft petals, pastel colors, and gentle designs create a calm atmosphere.</p>
+</div>
+
+<div class="card">
+<h3>☕ Café Comfort</h3>
+<p>Enjoy warm drinks, sweet desserts, and peaceful café energy while reading.</p>
+</div>
+
+<div class="card">
+<h3>📝 Journal Space</h3>
+<p>Write thoughts, favorite quotes, reading notes, and little memories.</p>
+</div>
+
+</div>
+</section>
+
+<section id="menu">
+
+<h2 class="title">Café Menu</h2>
+
+<p class="subtitle">
+Soft drinks and treats made for readers.
+</p>
+
+<div class="menu-grid">
+
+<div class="menu-item">
+<div>
+<h3>🌹 Rose Latte</h3>
+<p>Floral latte with creamy foam</p>
+</div>
+<div class="price">$5.50</div>
+</div>
+
+<div class="menu-item">
+<div>
+<h3>🍓 Strawberry Tea</h3>
+<p>Sweet pink fruit tea</p>
+</div>
+<div class="price">$4.75</div>
+</div>
+
+<div class="menu-item">
+<div>
+<h3>🍰 Vanilla Page Cake</h3>
+<p>Soft vanilla cake with berry cream</p>
+</div>
+<div class="price">$6.00</div>
+</div>
+
+<div class="menu-item">
+<div>
+<h3>🥐 Butter Bookmark</h3>
+<p>Warm buttery croissant</p>
+</div>
+<div class="price">$3.95</div>
+</div>
+
+<div class="menu-item">
+<div>
+<h3>🍵 Matcha Chapter</h3>
+<p>Creamy matcha with soft milk</p>
+</div>
+<div class="price">$5.25</div>
+</div>
+
+<div class="menu-item">
+<div>
+<h3>🧁 Petal Cupcake</h3>
+<p>Pink cupcake with flower frosting</p>
+</div>
+<div class="price">$4.50</div>
+</div>
+
+</div>
+</section>
+
+<section>
+
+<h2 class="title">Today’s Reading Mood</h2>
+
+<p class="subtitle">
+Pick a mood and let your next book match your heart.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>💗 Soft</h3>
+<p>Read something gentle, romantic, and comforting.</p>
+</div>
+
+<div class="card">
+<h3>🌧 Emotional</h3>
+<p>Choose a story that makes you feel deeply.</p>
+</div>
+
+<div class="card">
+<h3>🌿 Peaceful</h3>
+<p>Read poetry, nature writing, or calm fiction.</p>
+</div>
+
+<div class="card">
+<h3>🔥 Motivated</h3>
+<p>Pick a self-growth book that inspires your next chapter.</p>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+
+<h2 class="title">Reading Gallery</h2>
+
+<p class="subtitle">
+Books, flowers, coffee, soft corners, and cozy reading inspiration.
+</p>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?auto=format&fit=crop&w=900&q=80">
+
+</div>
+</section>
+
+<section>
+
+<h2 class="title">Book Club Events</h2>
+
+<p class="subtitle">
+Join soft little events made for readers, writers, and café dreamers.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>📖 Silent Reading Hour</h3>
+<p>Everyone reads quietly together with warm drinks and soft music.</p>
+</div>
+
+<div class="card">
+<h3>🖋 Poetry Night</h3>
+<p>Guests share poems, favorite lines, and emotional writing.</p>
+</div>
+
+<div class="card">
+<h3>☕ Coffee & Chapters</h3>
+<p>A cozy gathering to talk about current favorite books.</p>
+</div>
+
+<div class="card">
+<h3>🌸 Bookmark Workshop</h3>
+<p>Create cute handmade bookmarks with flowers and ribbons.</p>
+</div>
+
+</div>
+</section>
+
+<section id="journal">
+
+<h2 class="title">Reading Journal</h2>
+
+<p class="subtitle">
+Write your favorite quote, book note, reading goal, or soft thought.
+</p>
+
+<div class="journal-box">
+<textarea id="note" placeholder="Write your book thoughts here..."></textarea>
+<button onclick="saveNote()">Save My Reading Note</button>
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">My Reading List</h2>
+
+<p class="subtitle">
+Write a book you want to read next.
+</p>
+
+<div class="journal-box">
+<input id="bookInput" type="text" placeholder="Enter book title...">
+<button onclick="addBook()">Add Book</button>
+<div id="bookList" style="margin-top:25px; line-height:2; color:#7b2f50; font-weight:bold;"></div>
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Soft Book Quotes</h2>
+
+<p class="subtitle">
+Tiny reminders for readers and dreamers.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>📖</h3>
+<p>"A book is a garden you can carry anywhere."</p>
+</div>
+
+<div class="card">
+<h3>🌸</h3>
+<p>"Bloom slowly, page by page."</p>
+</div>
+
+<div class="card">
+<h3>☕</h3>
+<p>"Some stories feel like warm coffee."</p>
+</div>
+
+<div class="card">
+<h3>✨</h3>
+<p>"Every chapter is a new beginning."</p>
+</div>
+
+</div>
+</section>
+
+<section id="timer">
+
+<h2 class="title">Reading Timer</h2>
+
+<p class="subtitle">
+A peaceful 20-minute reading session.
+</p>
+
+<div class="reading-timer">
+<h3>Reading Session</h3>
+<div id="time">20:00</div>
+<button onclick="startTimer()">Start Timer</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+</section>
+
+<section class="newsletter">
+
+<h2 class="title">Join the Petal Newsletter</h2>
+
+<p class="subtitle">
+Receive soft book recommendations, café updates, cozy quotes,
+and reading inspiration.
+</p>
+
+<div class="newsletter-box">
+<input id="email" type="email" placeholder="Enter your email">
+<button onclick="subscribe()">Subscribe</button>
+</div>
+
+</section>
+
+<section id="visit">
+
+<h2 class="title">Visit the Café</h2>
+
+<p class="subtitle">
+A soft imaginary café for readers, writers, students, and flower lovers.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>📍 Location</h3>
+<p>Blossom Street, Storytown</p>
+</div>
+
+<div class="card">
+<h3>🕰 Hours</h3>
+<p>9 AM — 9 PM</p>
+</div>
+
+<div class="card">
+<h3>🌸 Signature Drink</h3>
+<p>Rose Vanilla Latte</p>
+</div>
+
+<div class="card">
+<h3>📞 Contact</h3>
+<p>petalandpages@example.com</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>🌸 Petal & Pages | Read softly, bloom slowly, dream beautifully.</p>
+</footer>
+
+<script>
+for(let i=0;i<40;i++){
+let petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌸";
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDelay=Math.random()*8+"s";
+petal.style.animationDuration=Math.random()*6+6+"s";
+document.body.appendChild(petal);
+}
+
+function saveNote(){
+let note=document.getElementById("note").value;
+
+if(note.trim()===""){
+alert("Please write something first 🌸");
+}else{
+alert("Your reading note has been saved 📖");
+}
+}
+
+function addBook(){
+let input=document.getElementById("bookInput");
+let list=document.getElementById("bookList");
+
+if(input.value.trim()===""){
+alert("Please enter a book title 📚");
+}else{
+let item=document.createElement("p");
+item.innerHTML="🌸 " + input.value;
+list.appendChild(item);
+input.value="";
+}
+}
+
+function subscribe(){
+let email=document.getElementById("email").value;
+
+if(email.trim()===""){
+alert("Please enter your email 🌸");
+}else{
+alert("Thank you for subscribing to Petal & Pages 💌");
+}
+}
+
+let timer;
+let seconds=20*60;
+
+function updateDisplay(){
+let min=Math.floor(seconds/60);
+let sec=seconds%60;
+
+document.getElementById("time").innerText=
+String(min).padStart(2,"0")+":"+
+String(sec).padStart(2,"0");
+}
+
+function startTimer(){
+clearInterval(timer);
+
+timer=setInterval(function(){
+if(seconds>0){
+seconds--;
+updateDisplay();
+}else{
+clearInterval(timer);
+alert("Your reading session is complete 🌸📖");
+}
+},1000);
+}
+
+function resetTimer(){
+clearInterval(timer);
+seconds=20*60;
+updateDisplay();
+}
+</script>
+
+</body>
+</html>
